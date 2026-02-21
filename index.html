@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Master: Telling the Time (P.4)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;800&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #fffbeb; color: #334155; } /* Light yellow background */
+        .eng-font { font-family: 'Fredoka', sans-serif; }
+        
+        /* Animations */
+        .animate-fade-in { animation: fadeIn 0.4s ease-out; }
+        .animate-slide-up { animation: slideUp 0.4s ease-out; }
+        .animate-bounce-small { animation: bounceSmall 0.5s infinite alternate; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounceSmall { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+
+        /* Card Hover */
+        .hover-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; }
+        .hover-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        
+        /* Slots for Quiz */
+        .slot { transition: all 0.2s; border: 2px dashed #cbd5e1; background: white; }
+        .slot.filled { border: 2px solid #f59e0b; background: #fffbeb; color: #b45309; }
+
+        /* Highlights */
+        .hl-time { color: #ea580c; font-weight: bold; } /* Time word */
+        .hl-num { color: #2563eb; font-weight: bold; }  /* Number word */
+        
+        /* Digital Clock Font */
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+        .digital-clock { font-family: 'Share Tech Mono', monospace; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-8 px-4 md:px-8">
+
+    <!-- HEADER -->
+    <header class="w-full max-w-4xl mb-8 text-center relative">
+        <div class="inline-block bg-amber-100 text-amber-800 px-4 py-1 rounded-full text-sm font-bold mb-3 border border-amber-200">
+            <i class="far fa-clock mr-2"></i>Primary 4 English
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-slate-800 tracking-tight mb-2 eng-font">
+            Telling the Time
+        </h1>
+        <p class="text-slate-500 text-lg font-medium">การบอกเวลาภาษาอังกฤษ (O'clock & Half past)</p>
+        
+        <button id="home-btn" onclick="goToMainMenu()" class="hidden absolute left-0 top-1/2 -translate-y-1/2 bg-white hover:bg-slate-100 text-slate-700 font-bold py-2 px-4 rounded-xl shadow-sm border border-slate-200 transition">
+            <i class="fas fa-home mr-2"></i> หน้าแรก
+        </button>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: MAIN MENU -->
+    <!-- ========================================== -->
+    <main id="view-main" class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8 animate-fade-in mt-4">
+        
+        <!-- Learn Button -->
+        <div onclick="goToLessonMenu()" class="hover-card bg-white rounded-3xl p-10 border-b-8 border-blue-500 shadow-lg text-center group">
+            <div class="text-7xl mb-6 text-blue-500 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-book-reader"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-slate-800 mb-3">ห้องเรียนเวลา</h2>
+            <p class="text-slate-500">ทบทวนเนื้อหา ดูโครงสร้างประโยค และตัวอย่างก่อนทำแบบฝึกหัด</p>
+        </div>
+
+        <!-- Practice Button -->
+        <div onclick="goToQuizMenu()" class="hover-card bg-white rounded-3xl p-10 border-b-8 border-orange-500 shadow-lg text-center group">
+            <div class="text-7xl mb-6 text-orange-500 group-hover:scale-110 transition-transform duration-300">
+                <i class="fas fa-gamepad"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-slate-800 mb-3">แบบฝึกหัด 20 ข้อ</h2>
+            <p class="text-slate-500">ทดสอบความเข้าใจ เรียงประโยคบอกเวลาให้ถูกต้อง</p>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: LESSON MENU -->
+    <!-- ========================================== -->
+    <main id="view-lesson-menu" class="hidden w-full max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-in">
+        <div class="col-span-1 md:col-span-3 mb-2 text-xl font-bold text-slate-700"><i class="fas fa-book-open mr-2 text-blue-500"></i> เลือกหัวข้อที่ต้องการเรียน:</div>
+        
+        <div onclick="openLesson('oclock')" class="hover-card bg-white rounded-2xl p-6 border-t-4 border-blue-400 shadow flex flex-col items-center text-center">
+            <div class="text-4xl text-blue-500 mb-4"><i class="far fa-clock"></i></div>
+            <h3 class="text-xl font-bold eng-font mb-1">O'clock</h3>
+            <p class="text-sm text-slate-500">เวลาตรง (เข็มยาวชี้เลข 12)</p>
+        </div>
+        
+        <div onclick="openLesson('halfpast')" class="hover-card bg-white rounded-2xl p-6 border-t-4 border-green-400 shadow flex flex-col items-center text-center">
+            <div class="text-4xl text-green-500 mb-4"><i class="fas fa-clock"></i></div>
+            <h3 class="text-xl font-bold eng-font mb-1">Half past</h3>
+            <p class="text-sm text-slate-500">เวลาครึ่ง (เข็มยาวชี้เลข 6)</p>
+        </div>
+
+        <div onclick="openLesson('qa')" class="hover-card bg-white rounded-2xl p-6 border-t-4 border-purple-400 shadow flex flex-col items-center text-center">
+            <div class="text-4xl text-purple-500 mb-4"><i class="fas fa-comments"></i></div>
+            <h3 class="text-xl font-bold eng-font mb-1">Q & A</h3>
+            <p class="text-sm text-slate-500">การถาม-ตอบเวลา</p>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: LESSON CONTENT -->
+    <!-- ========================================== -->
+    <main id="view-lesson-content" class="hidden w-full max-w-4xl pb-20">
+        <!-- Injected via JS -->
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 4: QUIZ MENU (Dashboard) -->
+    <!-- ========================================== -->
+    <main id="view-quiz-menu" class="hidden w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in">
+        <div class="col-span-1 md:col-span-2 mb-2 text-xl font-bold text-slate-700"><i class="fas fa-gamepad mr-2 text-orange-500"></i> เลือกด่านทดสอบ:</div>
+        
+        <!-- Part 1 -->
+        <div onclick="startQuiz('oclock_quiz')" class="hover-card bg-white p-6 rounded-2xl border-l-8 border-blue-500 shadow-md relative overflow-hidden group">
+            <div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition text-6xl text-blue-500"><i class="far fa-clock"></i></div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-1 eng-font">Part 1: O'clock</h2>
+            <p class="text-sm text-gray-500 mb-4">ทดสอบการบอกเวลาแบบตรง (10 ข้อ)</p>
+            <div class="flex justify-between items-end">
+                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded font-bold">10 ข้อ</span>
+                <div class="text-right">
+                    <div class="text-xs text-gray-400">Best Score</div>
+                    <div class="font-bold text-blue-600 text-xl" id="score-oclock_quiz">- / 10</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Part 2 -->
+        <div onclick="startQuiz('halfpast_quiz')" class="hover-card bg-white p-6 rounded-2xl border-l-8 border-green-500 shadow-md relative overflow-hidden group">
+            <div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition text-6xl text-green-500"><i class="fas fa-clock"></i></div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-1 eng-font">Part 2: Half past</h2>
+            <p class="text-sm text-gray-500 mb-4">ทดสอบการบอกเวลาแบบครึ่ง (10 ข้อ)</p>
+            <div class="flex justify-between items-end">
+                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded font-bold">10 ข้อ</span>
+                <div class="text-right">
+                    <div class="text-xs text-gray-400">Best Score</div>
+                    <div class="font-bold text-green-600 text-xl" id="score-halfpast_quiz">- / 10</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 5: ACTIVE QUIZ -->
+    <!-- ========================================== -->
+    <main id="view-quiz-active" class="hidden w-full max-w-4xl">
+        <!-- Status Bar -->
+        <div class="flex justify-between items-center mb-6">
+            <div class="bg-white px-4 py-2 rounded-lg shadow-sm font-bold text-gray-600 eng-font">
+                <span id="quiz-cat-label">...</span>
+            </div>
+            <div class="flex gap-3">
+                <div class="bg-amber-100 text-amber-800 px-3 py-1 rounded-lg font-bold">
+                    ข้อที่ <span id="q-counter">1</span>/10
+                </div>
+                <div class="bg-green-100 text-green-800 px-3 py-1 rounded-lg font-bold">
+                    คะแนน: <span id="current-score">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="bg-white p-6 md:p-10 rounded-3xl shadow-lg mb-6 text-center relative overflow-hidden">
+            <p class="text-gray-500 mb-2 font-bold">เวลาที่กำหนดคือ:</p>
+            
+            <!-- Digital Clock Display -->
+            <div class="inline-block bg-slate-800 text-green-400 px-6 py-2 rounded-xl mb-2 shadow-inner digital-clock text-5xl md:text-6xl tracking-widest border-4 border-slate-700">
+                <span id="digital-time">00:00</span>
+            </div>
+            <p class="text-sm text-gray-400 mb-8" id="thai-hint">(ภาษาไทย)</p>
+
+            <p class="text-blue-600 font-bold mb-4"><i class="fas fa-hand-pointer mr-2"></i> เรียงคำให้เป็นประโยคที่ถูกต้อง:</p>
+
+            <!-- Slots -->
+            <div id="slots-area" class="flex flex-wrap justify-center gap-2 mb-8 min-h-[60px]"></div>
+
+            <!-- Choices -->
+            <div id="choices-area" class="flex flex-wrap justify-center gap-3 p-5 bg-slate-50 rounded-2xl border-2 border-slate-100 min-h-[80px]"></div>
+
+            <!-- Instant Feedback -->
+            <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl text-center">
+                <div id="fb-icon" class="text-5xl mb-2"></div>
+                <div id="fb-text" class="font-bold text-xl"></div>
+                <div id="fb-correction" class="text-gray-600 mt-2 hidden text-lg">
+                    เฉลย: <span class="font-bold text-green-600 eng-font bg-green-50 px-3 py-1 rounded" id="correct-ans-text">...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex justify-center gap-4">
+            <button id="reset-btn" onclick="resetCurrentQ()" class="px-6 py-3 bg-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-300 transition">
+                <i class="fas fa-undo"></i> เริ่มใหม่
+            </button>
+            <button id="check-btn" onclick="checkAnswer()" class="px-8 py-3 bg-orange-500 text-white font-bold rounded-xl shadow-lg hover:bg-orange-600 transition">
+                ตรวจคำตอบ ✅
+            </button>
+            <button id="next-btn" onclick="nextQuestion()" class="hidden px-8 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 transition animate-bounce-small">
+                ข้อต่อไป <i class="fas fa-arrow-right ml-1"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 6: QUIZ SUMMARY -->
+    <!-- ========================================== -->
+    <main id="view-quiz-summary" class="hidden w-full max-w-4xl">
+        <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl text-center">
+            <div class="text-6xl mb-4 text-orange-400"><i class="fas fa-award"></i></div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">สรุปผลการทดสอบ</h2>
+            <p class="text-gray-500 mb-6 eng-font font-bold text-xl" id="summary-cat-name">Category Name</p>
+            
+            <div class="text-6xl font-black text-green-600 mb-8 eng-font">
+                <span id="final-session-score">0</span><span class="text-4xl text-green-400">/10</span>
+            </div>
+
+            <!-- Mistake List -->
+            <div class="text-left mb-8 max-w-2xl mx-auto">
+                <h3 class="text-lg font-bold text-gray-700 mb-4 border-b pb-2">
+                    <i class="fas fa-search text-blue-500 mr-2"></i>ทบทวนข้อที่ผิด
+                </h3>
+                <div id="mistake-list" class="space-y-4">
+                    <!-- Mistakes injected here -->
+                </div>
+                <div id="no-mistakes" class="hidden text-center bg-green-50 text-green-600 font-bold py-6 rounded-xl border border-green-200">
+                    <div class="text-4xl mb-2">🎉</div>
+                    ยอดเยี่ยมมาก! ไม่มีข้อผิดพลาดเลย (Perfect Score!)
+                </div>
+            </div>
+
+            <button onclick="goToQuizMenu()" class="w-full md:w-auto px-10 py-4 bg-orange-500 text-white font-bold rounded-xl hover:bg-orange-600 shadow-lg text-lg transition">
+                กลับหน้าเลือกแบบฝึกหัด
+            </button>
+        </div>
+    </main>
+
+    <script>
+        // ==========================================
+        // DATABASE: LEARNING CONTENT
+        // ==========================================
+        const lessonData = {
+            'oclock': {
+                title: "O'clock (เวลาตรง)",
+                icon: "far fa-clock text-blue-500",
+                theme: "blue",
+                content: `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6 animate-slide-up">
+                        <p class="text-lg text-slate-700 mb-4">เมื่อเข็มยาวชี้ที่ <strong>เลข 12</strong> (นาทีเป็น 00) เราจะใช้คำว่า <strong class="eng-font text-blue-600 text-xl">o'clock</strong> ต่อท้ายตัวเลขชั่วโมง</p>
+                        
+                        <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 text-center mb-6">
+                            <div class="text-sm text-slate-500 mb-1">โครงสร้างประโยค:</div>
+                            <div class="eng-font text-2xl font-bold text-slate-800">
+                                It is + <span class="hl-num">[ตัวเลข 1-12]</span> + <span class="hl-time">o'clock</span>.
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Ex 1 -->
+                            <div class="border border-slate-200 p-4 rounded-xl flex items-center gap-4">
+                                <div class="digital-clock text-3xl bg-slate-800 text-green-400 px-3 py-1 rounded shadow-inner">08:00</div>
+                                <div>
+                                    <div class="eng-font font-bold text-lg">It is <span class="hl-num">eight</span> <span class="hl-time">o'clock</span>.</div>
+                                    <div class="text-sm text-slate-500">แปดโมงตรง</div>
+                                </div>
+                            </div>
+                            <!-- Ex 2 -->
+                            <div class="border border-slate-200 p-4 rounded-xl flex items-center gap-4">
+                                <div class="digital-clock text-3xl bg-slate-800 text-green-400 px-3 py-1 rounded shadow-inner">11:00</div>
+                                <div>
+                                    <div class="eng-font font-bold text-lg">It is <span class="hl-num">eleven</span> <span class="hl-time">o'clock</span>.</div>
+                                    <div class="text-sm text-slate-500">สิบเอ็ดโมงตรง</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'halfpast': {
+                title: "Half past (เวลาครึ่ง)",
+                icon: "fas fa-clock text-green-500",
+                theme: "green",
+                content: `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6 animate-slide-up">
+                        <p class="text-lg text-slate-700 mb-4">เมื่อเข็มยาวชี้ที่ <strong>เลข 6</strong> (ผ่านไป 30 นาที) เราจะใช้คำว่า <strong class="eng-font text-green-600 text-xl">half past</strong> แปลว่า "ผ่านไปแล้วครึ่งชั่วโมง"</p>
+                        
+                        <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-4 text-center mb-6 relative overflow-hidden">
+                            <div class="text-sm text-slate-500 mb-1">โครงสร้างประโยค:</div>
+                            <div class="eng-font text-2xl font-bold text-slate-800">
+                                It is + <span class="hl-time text-green-600">half past</span> + <span class="hl-num">[ตัวเลขชั่วโมงที่ผ่านมา]</span>.
+                            </div>
+                            <div class="mt-2 text-sm text-red-500 font-bold"><i class="fas fa-exclamation-triangle"></i> ระวัง! ในภาษาอังกฤษ เอาคำว่า half past ขึ้นก่อนตัวเลขนะ</div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Ex 1 -->
+                            <div class="border border-slate-200 p-4 rounded-xl flex items-center gap-4">
+                                <div class="digital-clock text-3xl bg-slate-800 text-green-400 px-3 py-1 rounded shadow-inner">04:30</div>
+                                <div>
+                                    <div class="eng-font font-bold text-lg">It is <span class="hl-time text-green-600">half past</span> <span class="hl-num">four</span>.</div>
+                                    <div class="text-sm text-slate-500">สี่โมงครึ่ง (ผ่าน 4 โมงมาครึ่งชม.)</div>
+                                </div>
+                            </div>
+                            <!-- Ex 2 -->
+                            <div class="border border-slate-200 p-4 rounded-xl flex items-center gap-4">
+                                <div class="digital-clock text-3xl bg-slate-800 text-green-400 px-3 py-1 rounded shadow-inner">09:30</div>
+                                <div>
+                                    <div class="eng-font font-bold text-lg">It is <span class="hl-time text-green-600">half past</span> <span class="hl-num">nine</span>.</div>
+                                    <div class="text-sm text-slate-500">เก้าโมงครึ่ง</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'qa': {
+                title: "Asking the Time (การถามเวลา)",
+                icon: "fas fa-comments text-purple-500",
+                theme: "purple",
+                content: `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6 animate-slide-up">
+                        <p class="text-lg text-slate-700 mb-4">เมื่อเราต้องการถามเพื่อนว่า <strong>"ตอนนี้เวลาเท่าไหร่แล้ว?"</strong> ให้ใช้ประโยคนี้จำไปใช้ได้เลย!</p>
+                        
+                        <div class="flex justify-center mb-8 mt-6">
+                            <div class="bg-purple-100 text-purple-900 eng-font font-bold text-3xl px-8 py-4 rounded-2xl shadow-md border-2 border-purple-200">
+                                What time is it?
+                            </div>
+                        </div>
+
+                        <div class="border border-slate-200 rounded-xl p-6 bg-slate-50">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-blue-200 flex items-center justify-center text-xl shrink-0">👦</div>
+                                <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-slate-200 eng-font font-bold text-lg">
+                                    What time is it? <br><span class="text-sm text-slate-400 font-normal sarabun">(วอท ไทม์ อีส อิท)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4 flex-row-reverse">
+                                <div class="w-12 h-12 rounded-full bg-pink-200 flex items-center justify-center text-xl shrink-0">👧</div>
+                                <div class="bg-purple-50 p-3 rounded-2xl rounded-tr-none shadow-sm border border-purple-200 eng-font font-bold text-lg text-right">
+                                    It is <span class="text-green-600">half past</span> ten. <br><span class="text-sm text-slate-400 font-normal sarabun">(สิบโมงครึ่งจ้า)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // ==========================================
+        // DATABASE: QUIZ CONTENT
+        // ==========================================
+        const quizDatabase = {
+            'oclock_quiz': [
+                { time: "01:00", hint: "บ่ายโมงตรง / ตีหนึ่ง", w: ["It", "is", "one", "o'clock."] },
+                { time: "02:00", hint: "บ่ายสองตรง / ตีสอง", w: ["It", "is", "two", "o'clock."] },
+                { time: "03:00", hint: "บ่ายสามตรง / ตีสาม", w: ["It", "is", "three", "o'clock."] },
+                { time: "04:00", hint: "สี่โมงตรง / ตีสี่", w: ["It", "is", "four", "o'clock."] },
+                { time: "05:00", hint: "ห้าโมงตรง / ตีห้า", w: ["It", "is", "five", "o'clock."] },
+                { time: "07:00", hint: "เจ็ดโมงตรง / หนึ่งทุ่ม", w: ["It", "is", "seven", "o'clock."] },
+                { time: "08:00", hint: "แปดโมงตรง / สองทุ่ม", w: ["It", "is", "eight", "o'clock."] },
+                { time: "09:00", hint: "เก้าโมงตรง / สามทุ่ม", w: ["It", "is", "nine", "o'clock."] },
+                { time: "10:00", hint: "สิบโมงตรง / สี่ทุ่ม", w: ["It", "is", "ten", "o'clock."] },
+                { time: "12:00", hint: "เที่ยงตรง / เที่ยงคืน", w: ["It", "is", "twelve", "o'clock."] }
+            ],
+            'halfpast_quiz': [
+                { time: "01:30", hint: "บ่ายโมงครึ่ง / ตีหนึ่งครึ่ง", w: ["It", "is", "half", "past", "one."] },
+                { time: "02:30", hint: "บ่ายสองครึ่ง / ตีสองครึ่ง", w: ["It", "is", "half", "past", "two."] },
+                { time: "04:30", hint: "สี่โมงครึ่ง / ตีสี่ครึ่ง", w: ["It", "is", "half", "past", "four."] },
+                { time: "05:30", hint: "ห้าโมงครึ่ง / ตีห้าครึ่ง", w: ["It", "is", "half", "past", "five."] },
+                { time: "06:30", hint: "หกโมงครึ่ง", w: ["It", "is", "half", "past", "six."] },
+                { time: "07:30", hint: "เจ็ดโมงครึ่ง / หนึ่งทุ่มครึ่ง", w: ["It", "is", "half", "past", "seven."] },
+                { time: "08:30", hint: "แปดโมงครึ่ง / สองทุ่มครึ่ง", w: ["It", "is", "half", "past", "eight."] },
+                { time: "09:30", hint: "เก้าโมงครึ่ง / สามทุ่มครึ่ง", w: ["It", "is", "half", "past", "nine."] },
+                { time: "11:30", hint: "สิบเอ็ดโมงครึ่ง", w: ["It", "is", "half", "past", "eleven."] },
+                { time: "12:30", hint: "เที่ยงครึ่ง / เที่ยงคืนครึ่ง", w: ["It", "is", "half", "past", "twelve."] }
+            ]
+        };
+
+        const quizLabels = {
+            'oclock_quiz': "Part 1: O'clock",
+            'halfpast_quiz': "Part 2: Half past"
+        };
+
+        // ==========================================
+        // STATE MANAGEMENT & NAVIGATION
+        // ==========================================
+        let currentQuizKey = "";
+        let currentQList = [];
+        let qIndex = 0;
+        let sessionScore = 0;
+        let sessionMistakes = [];
+        let filledSlots = [];
+        let shuffledWords = [];
+
+        function hideAllViews() {
+            document.querySelectorAll('main').forEach(el => el.classList.add('hidden'));
+        }
+
+        function goToMainMenu() {
+            hideAllViews();
+            document.getElementById('view-main').classList.remove('hidden');
+            document.getElementById('home-btn').classList.add('hidden');
+        }
+
+        function goToLessonMenu() {
+            hideAllViews();
+            document.getElementById('view-lesson-menu').classList.remove('hidden');
+            document.getElementById('home-btn').classList.remove('hidden');
+        }
+
+        function goToQuizMenu() {
+            hideAllViews();
+            document.getElementById('view-quiz-menu').classList.remove('hidden');
+            document.getElementById('home-btn').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // LESSON LOGIC
+        // ==========================================
+        function openLesson(key) {
+            const data = lessonData[key];
+            const container = document.getElementById('view-lesson-content');
+            
+            const html = `
+                <div class="mb-4">
+                    <button onclick="goToLessonMenu()" class="text-blue-600 font-bold hover:underline"><i class="fas fa-arrow-left mr-1"></i> กลับหน้ารวมบทเรียน</button>
+                </div>
+                <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-slate-200 mb-8 text-center">
+                    <div class="text-6xl mb-4"><i class="${data.icon}"></i></div>
+                    <h2 class="text-3xl font-extrabold text-slate-800 eng-font mb-2">${data.title}</h2>
+                </div>
+                ${data.content}
+                <div class="text-center mt-8">
+                    <button onclick="goToQuizMenu()" class="px-8 py-3 bg-orange-500 text-white font-bold rounded-xl shadow-lg hover:bg-orange-600 transition text-lg">
+                        <i class="fas fa-gamepad mr-2"></i> ไปทำแบบฝึกหัดกันเลย!
+                    </button>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+            hideAllViews();
+            container.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // ==========================================
+        // QUIZ LOGIC
+        // ==========================================
+        function startQuiz(key) {
+            currentQuizKey = key;
+            // Shuffle questions for variety
+            currentQList = [...quizDatabase[key]].sort(() => Math.random() - 0.5);
+            qIndex = 0;
+            sessionScore = 0;
+            sessionMistakes = [];
+            
+            hideAllViews();
+            document.getElementById('view-quiz-active').classList.remove('hidden');
+            document.getElementById('quiz-cat-label').innerText = quizLabels[key];
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = currentQList[qIndex];
+            
+            // UI Update
+            document.getElementById('q-counter').innerText = qIndex + 1;
+            document.getElementById('current-score').innerText = sessionScore;
+            document.getElementById('digital-time').innerText = q.time;
+            document.getElementById('thai-hint').innerText = `(${q.hint})`;
+            
+            // Reset States
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('check-btn').classList.remove('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('reset-btn').disabled = false;
+            
+            // Setup Slots
+            filledSlots = new Array(q.w.length).fill(null);
+            const slotsArea = document.getElementById('slots-area');
+            slotsArea.innerHTML = '';
+            q.w.forEach((_, i) => {
+                const div = document.createElement('div');
+                div.className = "slot w-auto min-w-[60px] h-12 md:h-14 px-4 rounded-xl flex items-center justify-center font-bold text-slate-300 cursor-pointer select-none text-lg";
+                div.id = `slot-${i}`;
+                div.onclick = () => removeWord(i);
+                div.innerText = "___";
+                slotsArea.appendChild(div);
+            });
+
+            // Setup Choices
+            shuffledWords = [...q.w].sort(() => Math.random() - 0.5);
+            renderChoices();
+        }
+
+        function renderChoices() {
+            const area = document.getElementById('choices-area');
+            area.innerHTML = '';
+            shuffledWords.forEach((word, idx) => {
+                if(word !== null) {
+                    const btn = document.createElement('button');
+                    btn.className = "eng-font px-5 py-2 md:py-3 bg-white border-2 border-slate-200 rounded-xl shadow-sm hover:border-blue-400 hover:text-blue-600 active:scale-95 transition font-bold text-slate-700 text-lg";
+                    btn.innerText = word;
+                    btn.onclick = () => pickWord(word, idx);
+                    area.appendChild(btn);
+                }
+            });
+        }
+
+        function pickWord(word, originalIdx) {
+            const emptyIdx = filledSlots.findIndex(x => x === null);
+            if(emptyIdx !== -1) {
+                filledSlots[emptyIdx] = word;
+                shuffledWords[originalIdx] = null;
+                updateSlots();
+                renderChoices();
+            }
+        }
+
+        function removeWord(slotIdx) {
+            const word = filledSlots[slotIdx];
+            if(word) {
+                filledSlots[slotIdx] = null;
+                const nullIdx = shuffledWords.indexOf(null);
+                if(nullIdx !== -1) shuffledWords[nullIdx] = word;
+                else shuffledWords.push(word);
+                
+                updateSlots();
+                renderChoices();
+            }
+        }
+
+        function updateSlots() {
+            filledSlots.forEach((w, i) => {
+                const el = document.getElementById(`slot-${i}`);
+                if(w) {
+                    el.className = "slot filled w-auto min-w-[60px] h-12 md:h-14 px-4 rounded-xl flex items-center justify-center font-bold cursor-pointer shadow-sm eng-font text-lg animate-fade-in";
+                    el.innerText = w;
+                } else {
+                    el.className = "slot w-auto min-w-[60px] h-12 md:h-14 px-4 rounded-xl flex items-center justify-center font-bold text-slate-300 cursor-pointer select-none text-lg";
+                    el.innerText = "___";
+                }
+            });
+        }
+
+        function resetCurrentQ() {
+            loadQuestion();
+        }
+
+        function checkAnswer() {
+            if(filledSlots.includes(null)) return; // Ensure all slots are filled
+
+            const q = currentQList[qIndex];
+            const userAns = filledSlots.join(" ");
+            const correctAns = q.w.join(" ");
+            const isCorrect = userAns === correctAns;
+
+            const fbBox = document.getElementById('feedback-box');
+            const fbIcon = document.getElementById('fb-icon');
+            const fbText = document.getElementById('fb-text');
+            const fbCorrection = document.getElementById('fb-correction');
+            const correctText = document.getElementById('correct-ans-text');
+
+            fbBox.classList.remove('hidden');
+            
+            if(isCorrect) {
+                sessionScore++;
+                fbBox.className = "mt-6 p-4 rounded-2xl text-center bg-green-100 border-2 border-green-300 animate-bounce-small";
+                fbIcon.innerHTML = "🌟";
+                fbText.innerHTML = "<span class='text-green-700'>เก่งมาก! ถูกต้องครับ</span>";
+                fbCorrection.classList.add('hidden');
+            } else {
+                sessionMistakes.push({ time: q.time, user: userAns, correct: correctAns });
+                
+                fbBox.className = "mt-6 p-4 rounded-2xl text-center bg-red-50 border-2 border-red-200";
+                fbIcon.innerHTML = "💡";
+                fbText.innerHTML = "<span class='text-red-600'>เกือบถูกแล้ว! ลองดูเฉลยนะ</span>";
+                fbCorrection.classList.remove('hidden');
+                correctText.innerText = correctAns;
+            }
+
+            document.getElementById('check-btn').classList.add('hidden');
+            document.getElementById('reset-btn').disabled = true;
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            qIndex++;
+            if(qIndex < currentQList.length) {
+                loadQuestion();
+            } else {
+                showSummary();
+            }
+        }
+
+        // ==========================================
+        // SUMMARY LOGIC
+        // ==========================================
+        function showSummary() {
+            hideAllViews();
+            document.getElementById('view-quiz-summary').classList.remove('hidden');
+            
+            document.getElementById('summary-cat-name').innerText = quizLabels[currentQuizKey];
+            document.getElementById('final-session-score').innerText = sessionScore;
+            
+            // Save Best Score (UI only)
+            const oldScore = document.getElementById(`score-${currentQuizKey}`).innerText.split(' ')[0];
+            const best = Math.max(sessionScore, parseInt(oldScore) || 0);
+            document.getElementById(`score-${currentQuizKey}`).innerText = `${best} / 10`;
+
+            // Render Mistakes
+            const list = document.getElementById('mistake-list');
+            list.innerHTML = '';
+            
+            if(sessionMistakes.length === 0) {
+                document.getElementById('no-mistakes').classList.remove('hidden');
+            } else {
+                document.getElementById('no-mistakes').classList.add('hidden');
+                sessionMistakes.forEach(m => {
+                    const div = document.createElement('div');
+                    div.className = "bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm flex flex-col md:flex-row gap-4 items-center";
+                    div.innerHTML = `
+                        <div class="digital-clock text-2xl bg-slate-800 text-green-400 px-3 py-1 rounded shrink-0">${m.time}</div>
+                        <div class="flex-1 w-full">
+                            <div class="text-red-500 eng-font mb-1 line-through opacity-70"><span class="font-bold sarabun">ตอบ:</span> ${m.user}</div>
+                            <div class="text-green-600 eng-font font-bold text-lg"><span class="font-bold sarabun text-sm text-green-700 mr-1">เฉลย:</span> ${m.correct}</div>
+                        </div>
+                    `;
+                    list.appendChild(div);
+                });
+            }
+            
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
